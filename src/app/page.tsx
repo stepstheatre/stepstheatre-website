@@ -106,8 +106,8 @@ export default function Home() {
         <div className="px-6 pt-4 lg:px-8">
           <div className="mx-auto max-w-3xl pt-12 text-center sm:pt-10">
             <p className="mt-8 text-lg font-medium text-pretty text-gray-500 sm:text-xl/8">
-              Looking ahead to 2025, we are excited to announce two upcoming
-              productions:
+              Looking ahead to 2025, we are excited to announce our upcoming
+              production:
             </p>
             <h4 className="mt-8 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
               “Flawed Choir”
@@ -118,20 +118,6 @@ export default function Home() {
                 <i>Slava Stepnov&lsquo;s</i>
               </b>{" "}
               original play.
-            </p>
-            <h4 className="mt-8 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-              “The Mutt”
-            </h4>
-            <p className="mt-0 text-lg font-medium text-pretty text-gray-500 sm:text-xl/8">
-              A reimagining of{" "}
-              <b>
-                <i>Fyodor Dostoevsky&lsquo;s</i>
-              </b>{" "}
-              Brothers Karamazov, adapted for the modern stage by{" "}
-              <b>
-                <i>Anna Nesterova</i>
-              </b>
-              .
             </p>
             <p className="mt-8 text-lg font-medium text-pretty text-gray-500 sm:text-xl/8">
               In addition, we are launching a brand-new website to keep you
@@ -149,16 +135,6 @@ export default function Home() {
             height={1080}
             className="aspect-16/9 w-full object-cover xl:rounded-3xl shadow-2xl"
             priority
-          />
-        </div>
-
-        <div className="mt-16 sm:mt-20 xl:mx-auto xl:max-w-7xl xl:px-8">
-          <Image
-            alt="Poster for the production The Mutt"
-            src="/images/ZhuchkaPoster25_1.jpg"
-            width={1920}
-            height={1080}
-            className="aspect-16/9 w-full object-cover xl:rounded-3xl shadow-2xl"
           />
         </div>
 

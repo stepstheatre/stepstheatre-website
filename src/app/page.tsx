@@ -43,6 +43,17 @@ const highlights = [
   },
 ];
 
+const performanceDates = [
+  "Thu · Oct 23 · 7:30 PM",
+  "Fri · Oct 24 · 7:30 PM",
+  "Sat · Oct 25 · 7:30 PM",
+  "Sun · Oct 26 · 3:00 PM",
+  "Thu · Oct 30 · 7:30 PM",
+  "Fri · Oct 31 · 7:30 PM",
+  "Sat · Nov 1 · 7:30 PM",
+  "Sun · Nov 2 · 3:00 PM",
+];
+
 const footerNavigation = {
   social: [
     {
@@ -177,34 +188,101 @@ export default function Home() {
         </section>
 
         <section id="tickets" className="bg-[var(--flq-deep-charcoal)] py-16 text-white sm:py-20">
-          <div className="mx-auto max-w-4xl px-6 text-center sm:text-left">
-            <h2 className="text-3xl font-semibold uppercase tracking-[0.24em] sm:text-4xl">Reserve Your Seats</h2>
-            <p className="mt-4 text-base leading-relaxed text-white/80 sm:text-lg">
-              Tickets are limited for this two-week engagement. Secure the best seats now and be among the first to witness
-              STEPS Theatre’s bold new premiere.
-            </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl bg-white/10 p-5 text-left">
-                <p className="text-xs uppercase tracking-[0.2em] text-white/70">Performance Run</p>
-                <p className="mt-2 text-base font-medium text-white">October 23 – November 2, 2025</p>
-              </div>
-              <div className="rounded-2xl bg-white/10 p-5 text-left">
-                <p className="text-xs uppercase tracking-[0.2em] text-white/70">Venue</p>
-                <p className="mt-2 text-base font-medium text-white">
-                  The Chain Theatre · 312 West 36th Street · 4th Floor · NYC
+          <div className="mx-auto max-w-4xl px-6">
+            <div className="grid gap-10 lg:grid-cols-[1.1fr,1fr] lg:items-center">
+              <div>
+                <h2 className="text-3xl font-semibold uppercase tracking-[0.24em] sm:text-4xl">
+                  Reserve Your Seats
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-white/80 sm:text-lg">
+                  Tickets are processed securely through PayPal. Choose your performance date, enter your ticket total,
+                  and complete checkout to receive confirmation directly from STEPS Theatre.
+                </p>
+                <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl bg-white/10 p-5">
+                    <p className="text-xs uppercase tracking-[0.2em] text-white/70">Performance Run</p>
+                    <p className="mt-2 text-base font-medium text-white">October 23 – November 2, 2025</p>
+                  </div>
+                  <div className="rounded-2xl bg-white/10 p-5">
+                    <p className="text-xs uppercase tracking-[0.2em] text-white/70">Venue</p>
+                    <p className="mt-2 text-base font-medium text-white">
+                      The Chain Theatre · 312 West 36th Street · 4th Floor · NYC
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-6 text-xs uppercase tracking-[0.2em] text-white/60">
+                  Doors open 30 minutes before curtain · Accessible seating available · Questions? email
+                  stepstheater@gmail.com
                 </p>
               </div>
+              <div className="rounded-3xl bg-white/10 p-6 shadow-lg backdrop-blur">
+                <form
+                  action="https://www.paypal.com/donate"
+                  method="post"
+                  target="_blank"
+                  className="flex flex-col gap-4"
+                >
+                  <input type="hidden" name="cmd" value="_donations" />
+                  <input type="hidden" name="business" value="payments@stepstheatre.com" />
+                  <input type="hidden" name="item_name" value="Flawed Choir Tickets" />
+                  <input type="hidden" name="currency_code" value="USD" />
+                  <input type="hidden" name="no_recurring" value="0" />
+                  <input type="hidden" name="return" value="https://stepstheatre.com/" />
+
+                  <input type="hidden" name="on0" value="Performance Date" />
+                  <label
+                    htmlFor="performance"
+                    className="text-xs uppercase tracking-[0.2em] text-white/70"
+                  >
+                    Choose Performance
+                  </label>
+                  <select
+                    id="performance"
+                    name="os0"
+                    defaultValue=""
+                    className="rounded-md border border-white/20 bg-white/10 px-4 py-2 text-sm text-white focus:border-white focus:outline-none focus:ring-2 focus:ring-white/60"
+                    required
+                  >
+                    <option value="" disabled>
+                      Select a date
+                    </option>
+                    {performanceDates.map((date) => (
+                      <option key={date} value={date} className="text-black">
+                        {date}
+                      </option>
+                    ))}
+                  </select>
+
+                  <label
+                    htmlFor="ticket-amount"
+                    className="mt-4 text-xs uppercase tracking-[0.2em] text-white/70"
+                  >
+                    Ticket Order Total (USD)
+                  </label>
+                  <input
+                    type="number"
+                    name="amount"
+                    id="ticket-amount"
+                    min="1"
+                    step="1"
+                    className="rounded-md border border-white/20 bg-white px-4 py-2 text-base text-[var(--flq-deep-charcoal)] focus:border-[var(--flq-red)] focus:outline-none focus:ring-2 focus:ring-[var(--flq-red)]/40"
+                    placeholder="Enter total"
+                    required
+                  />
+
+                  <button
+                    type="submit"
+                    className="mt-4 inline-flex items-center justify-center rounded-md bg-white px-6 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--flq-deep-charcoal)] transition hover:bg-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    Checkout with PayPal
+                  </button>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/50">
+                    Enter the total price for your party. A confirmation email will follow with seat details and arrival
+                    instructions.
+                  </p>
+                </form>
+              </div>
             </div>
-            <a
-              href="https://tickets.stepstheatre.com/flawed-choir"
-              className="mt-10 inline-flex items-center justify-center rounded-md bg-white px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--flq-deep-charcoal)] transition hover:bg-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Buy Tickets
-            </a>
-            <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/60">
-              Doors open 30 minutes before curtain · Accessible seating available · Contact stepstheater@gmail.com with
-              questions.
-            </p>
           </div>
         </section>
 

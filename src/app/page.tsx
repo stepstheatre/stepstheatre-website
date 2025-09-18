@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { CheckCircleIcon } from "@heroicons/react/20/solid";
 
 const benefits = [
@@ -140,17 +142,22 @@ export default function Home() {
         </div>
 
         <div className="mt-16 sm:mt-20 xl:mx-auto xl:max-w-7xl xl:px-8">
-          <img
-            alt=""
+          <Image
+            alt="Poster for the production Flawed Choir"
             src="/images/FlawedChoirPoster25_1.jpg"
+            width={1920}
+            height={1080}
             className="aspect-16/9 w-full object-cover xl:rounded-3xl shadow-2xl"
+            priority
           />
         </div>
 
         <div className="mt-16 sm:mt-20 xl:mx-auto xl:max-w-7xl xl:px-8">
-          <img
-            alt=""
+          <Image
+            alt="Poster for the production The Mutt"
             src="/images/ZhuchkaPoster25_1.jpg"
+            width={1920}
+            height={1080}
             className="aspect-16/9 w-full object-cover xl:rounded-3xl shadow-2xl"
           />
         </div>

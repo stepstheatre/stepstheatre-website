@@ -1,9 +1,29 @@
 @import "tailwindcss";
 
+:root {
+  --flq-light: #f6f4f1;
+  --flq-bone: #ebe7e4;
+  --flq-charcoal: #3b3a3a;
+  --flq-deep-charcoal: #2b2a2a;
+  --flq-red: #d7372a;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   min-height: 100%;
+}
+
+.flq-poster-bands {
+  background: linear-gradient(
+    180deg,
+    var(--flq-light) 0%,
+    var(--flq-light) 32%,
+    var(--flq-charcoal) 32%,
+    var(--flq-charcoal) 57%,
+    var(--flq-light) 57%,
+    var(--flq-light) 100%
+  );
 }

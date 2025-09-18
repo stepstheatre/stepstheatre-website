@@ -23,6 +23,7 @@
 # Miscellaneous files
 .DS_Store
 *.pem
+external/
 
 # Debug logs
 npm-debug.log*

@@ -3,7 +3,7 @@
 :root {
   --flq-light: #f6f4f1;
   --flq-bone: #ebe7e4;
-  --flq-charcoal: #3b3a3a;
+  --flq-charcoal: #343232;
   --flq-deep-charcoal: #2b2a2a;
   --flq-red: #d7372a;
 }
@@ -16,14 +16,183 @@ body {
   min-height: 100%;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
 .flq-poster-bands {
-  background: linear-gradient(
-    180deg,
-    var(--flq-light) 0%,
-    var(--flq-light) 32%,
-    var(--flq-charcoal) 32%,
-    var(--flq-charcoal) 57%,
-    var(--flq-light) 57%,
-    var(--flq-light) 100%
-  );
+  position: relative;
+  background:
+    radial-gradient(circle at 20% -10%, rgba(215, 55, 42, 0.25) 0, rgba(215, 55, 42, 0) 55%),
+    radial-gradient(circle at 78% 8%, rgba(43, 42, 42, 0.18) 0, rgba(43, 42, 42, 0) 58%),
+    linear-gradient(180deg, rgba(246, 244, 241, 1) 0%, rgba(246, 244, 241, 0.94) 32%, rgba(53, 52, 52, 0.16) 58%, rgba(246, 244, 241, 0.92) 82%, rgba(246, 244, 241, 1) 100%);
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maskDrift {
+  from {
+    transform: translateY(-14px) scale(0.99);
+  }
+  to {
+    transform: translateY(10px) scale(1.02);
+  }
+}
+
+@layer utilities {
+  .animate-hero-fade {
+    animation: heroFade 0.6s ease-out 0.12s forwards;
+  }
+
+  .animate-mask-drift {
+    animation: maskDrift 14s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .animate-mask-drift-mobile {
+    animation: maskDrift 18s ease-in-out infinite alternate;
+    transform-origin: center bottom;
+    will-change: transform;
+  }
+
+  .type-hero {
+    font-size: clamp(2.75rem, 6vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  .type-heading {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+
+  .type-lead {
+    font-size: clamp(1.0625rem, 1.2vw + 1rem, 1.25rem);
+    line-height: 1.75;
+  }
+
+  .type-body {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .type-body-sm {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .type-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .type-caption {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: none;
+    font-weight: 500;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full border px-5 py-2 text-white transition;
+    @apply text-sm font-semibold uppercase tracking-[0.2em];
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+    border-color: var(--flq-red);
+    background-color: var(--flq-red);
+  }
+
+  .btn-primary-lg {
+    @apply px-8 py-3;
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center rounded-md px-6 py-3 transition;
+    @apply text-sm font-semibold uppercase tracking-[0.2em];
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+    background-color: #fff;
+    color: var(--flq-deep-charcoal);
+  }
+
+  .section-divider {
+    @apply relative before:absolute before:left-1/2 before:-top-6 before:h-px before:w-full before:-translate-x-1/2 before:content-[''];
+  }
+
+  .section-divider::before {
+    background-color: rgba(52, 50, 50, 0.1);
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    border-color: var(--flq-deep-charcoal);
+    background-color: var(--flq-deep-charcoal);
+  }
+
+  .btn-primary:focus-visible {
+    outline-color: var(--flq-deep-charcoal);
+  }
+
+  .btn-light:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .btn-light:focus-visible {
+    outline-color: rgba(255, 255, 255, 0.9);
+  }
+
+  .focus-outline-brand:focus-visible {
+    outline-color: rgba(215, 55, 42, 0.4);
+  }
+
+  .form-control {
+    @apply rounded-md px-4 py-2 transition;
+    @apply focus-visible:outline-none;
+  }
+
+  .form-control:focus-visible {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65);
+  }
+
+  .form-control--dark {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  .form-control--dark:focus-visible {
+    border-color: rgba(255, 255, 255, 0.95);
+  }
+
+  .form-control--light {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: #fff;
+    color: var(--flq-deep-charcoal);
+  }
+
+  .form-control--light:focus-visible {
+    border-color: var(--flq-red);
+    box-shadow: 0 0 0 2px rgba(215, 55, 42, 0.3);
+  }
+
+  .form-control:invalid {
+    border-color: var(--flq-red);
+    box-shadow: 0 0 0 1px rgba(215, 55, 42, 0.5);
+  }
 }

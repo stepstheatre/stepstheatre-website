@@ -119,7 +119,7 @@ export default function Home() {
             </nav>
           ) : null}
         </header>
-        <section className="relative overflow-hidden flq-poster-bands pb-20 text-[var(--flq-deep-charcoal)] sm:pb-24 lg:pb-28">
+        <section className="relative overflow-hidden flq-poster-bands pb-12 text-[var(--flq-deep-charcoal)] sm:pb-16 lg:pb-20">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-b from-[var(--flq-light)]/95 via-[var(--flq-light)]/75 to-[var(--flq-deep-charcoal)]/15"
@@ -130,10 +130,9 @@ export default function Home() {
             className="pointer-events-none absolute left-0 right-0 top-4 h-[360px] blur-2xl [background:radial-gradient(circle_at_center,_rgba(255,255,255,0.58),_rgba(255,255,255,0.2),_rgba(255,255,255,0))]"
           />
 
-          <div className="relative z-20 mx-auto flex max-w-6xl flex-col gap-12 px-6 pt-10 pb-4 sm:pt-14 sm:pb-6 lg:pt-18 lg:pb-8">
+          <div className="relative z-20 mx-auto flex max-w-6xl flex-col gap-10 px-6 pt-10 pb-4 sm:pt-14 sm:pb-6 lg:pt-18 lg:pb-8">
             <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
               <div className="relative flex flex-col gap-6 text-left animate-hero-fade">
-                <div className="absolute -left-8 top-0 hidden h-full w-px bg-gradient-to-b from-[var(--flq-red)]/40 via-[var(--flq-deep-charcoal)]/20 to-transparent lg:block" />
                 <div className="relative space-y-4 rounded-[32px] bg-white/28 p-7 shadow-lg backdrop-blur">
                   <p className="type-caption text-[var(--flq-deep-charcoal)]">STEPS Theatre presents</p>
                   <h1 className="type-hero text-[var(--flq-deep-charcoal)]">Flawed Choir</h1>
@@ -179,7 +178,7 @@ export default function Home() {
 
         </section>
 
-        <section id="story" className="section-divider mx-auto max-w-4xl px-6 py-16 sm:py-20">
+        <section id="story" className="mx-auto max-w-4xl px-6 pt-4 pb-14 sm:pt-8 sm:pb-18">
           <div className="space-y-6">
             <h2 className="type-heading text-[var(--flq-deep-charcoal)]">Short Synopsis</h2>
             <p className="type-body text-[var(--flq-deep-charcoal)]">
@@ -224,18 +223,20 @@ export default function Home() {
 
         <section id="tickets" className="bg-[var(--flq-deep-charcoal)] py-16 text-white sm:py-20">
           <div className="mx-auto max-w-4xl px-6">
-            <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
-              <div className="flex flex-col gap-6">
-                <h2 className="type-heading text-white">Reserve Your Seats</h2>
+            <h2 className="type-heading mb-8 text-white text-[clamp(1.75rem,_3vw,_2.15rem)] tracking-[0.04em] sm:tracking-[0.06em] whitespace-nowrap">
+              Reserve Your Seats
+            </h2>
+            <div className="grid gap-10 lg:grid-cols-2 lg:items-stretch">
+              <div className="flex h-full flex-col gap-5 rounded-3xl bg-white/15 p-6 shadow-lg backdrop-blur-sm">
                 <div className="space-y-4">
                   <p className="type-caption text-white/70 uppercase tracking-[0.2em]">How to book</p>
                   <ol className="space-y-2 text-white/85">
-                    <li className="type-body">Choose your performance date.</li>
-                    <li className="type-body">Select quantity for your party.</li>
-                    <li className="type-body">Check out securely via PayPal.</li>
+                    <li className="type-body">Pick a performance date.</li>
+                    <li className="type-body">Enter your ticket subtotal.</li>
+                    <li className="type-body">Check out securely with PayPal.</li>
                   </ol>
                   <p className="type-body-sm text-white/80">
-                    A confirmation email from STEPS Theatre follows with seat and arrival details.
+                    We email seat details and arrival tips right after purchase.
                   </p>
                 </div>
                 <div className="flex flex-col gap-4">
@@ -246,16 +247,13 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
-                <p className="type-body text-white/80">
-                  Eight performances only. Halloween weekend goes first—don&apos;t wait. Questions? Email stepstheater@gmail.com.
-                </p>
               </div>
-              <div className="rounded-3xl bg-white/15 p-6 shadow-lg backdrop-blur-sm">
+              <div className="flex h-full flex-col rounded-3xl bg-white/15 p-6 shadow-lg backdrop-blur-sm">
                 <form
                   action="https://www.paypal.com/donate"
                   method="post"
                   target="_blank"
-                  className="flex flex-col gap-5"
+                  className="flex flex-1 flex-col gap-5"
                 >
                   <input type="hidden" name="cmd" value="_donations" />
                   <input type="hidden" name="business" value="payments@stepstheatre.com" />
@@ -305,7 +303,7 @@ export default function Home() {
                     Checkout with PayPal
                   </button>
                   <p id="ticket-help" className="type-body-sm text-white/60" aria-live="polite">
-                    Need assistance? Email stepstheater@gmail.com.
+                    Need assistance or prefer to reserve by email? Reach us at stepstheater@gmail.com. Eight performances only—Halloween weekend fills fast.
                   </p>
                 </form>
               </div>
